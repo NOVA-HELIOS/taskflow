@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="TaskFlow - A responsive task management application built with HTML, CSS and JavaScript."
+    >
+
+    <title>TaskFlow | Task Management App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h1>TaskFlow</h1>
+                    <span>Productivity Hub</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-title">
+                    WORKSPACE
+                </p>
+
+                <button
+                    class="nav-item active"
+                    data-filter="all"
+                >
+                    <span class="nav-icon">▦</span>
+                    <span>All Tasks</span>
+                    <span class="nav-count" id="sidebarTotal">0</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    data-filter="active"
+                >
+                    <span class="nav-icon">◷</span>
+                    <span>In Progress</span>
+                    <span class="nav-count" id="sidebarActive">0</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    data-filter="completed"
+                >
+                    <span class="nav-icon">✓</span>
+                    <span>Completed</span>
+                    <span class="nav-count" id="sidebarCompleted">0</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="storage-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>Local Storage</strong>
+                        <small>Auto saving enabled</small>
+                    </div>
+
+                </div>
+
+                <p class="sidebar-footer">
+                    TaskFlow v1.0
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main-content">
+
+            <!-- Top Bar -->
+
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">
+                        ✓
+                    </div>
+
+                    <strong>
+                        TaskFlow
+                    </strong>
+                </div>
+
+                <div class="welcome">
+
+                    <span id="greeting">
+                        Good day
+                    </span>
+
+                    <p>
+                        Let's make today productive.
+                    </p>
+
+                </div>
+
+
+                <div class="today">
+
+                    <span class="today-label">
+                        TODAY
+                    </span>
+
+                    <strong id="currentDate">
+                        --
+                    </strong>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+
+            <section class="dashboard-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR WORKSPACE
+                    </p>
+
+                    <h2>
+                        Stay focused.
+                        <span>Get things done.</span>
+                    </h2>
+
+                    <p class="dashboard-description">
+                        Manage your tasks, track your progress,
+                        and keep your day organized.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================== -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card total-card">
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            TOTAL TASKS
+                        </span>
+
+                        <strong
+                            id="totalTasks"
+                            class="stat-number"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        ▦
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card active-card">
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            IN PROGRESS
+                        </span>
+
+                        <strong
+                            id="activeTasks"
+                            class="stat-number"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        ◷
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card completed-card">
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            COMPLETED
+                        </span>
+
+                        <strong
+                            id="completedTasks"
+                            class="stat-number"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                </article>
+
+
+                <article class="progress-card">
+
+                    <div class="progress-top">
+
+                        <div>
+
+                            <span class="stat-label">
+                                PRODUCTIVITY
+                            </span>
+
+                            <strong id="progressPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <span class="progress-icon">
+                            ⚡
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="progressBar"
+                            class="progress-bar"
+                        ></div>
+
+                    </div>
+
+                    <p id="progressText">
+                        Start completing tasks to track your progress.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================
+                 ADD TASK
+            ========================== -->
+
+            <section class="create-task-card">
+
+                <div class="create-heading">
+
+                    <div class="create-icon">
+                        +
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Create a new task
+                        </h3>
+
+                        <p>
+                            What needs to be done?
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="taskForm">
+
+                    <div class="task-input-container">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Enter your task here..."
+                            maxlength="200"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="submit"
+                            class="create-btn"
+                        >
+                            Add Task
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="errorMessage"
+                        class="error-message"
+                    ></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- =========================
+                 TASK SECTION
+            ========================== -->
+
+            <section class="tasks-container">
+
+                <div class="tasks-header">
+
+                    <div>
+
+                        <h3>
+                            My Tasks
+                        </h3>
+
+                        <p id="taskDescription">
+                            All your tasks in one place.
+                        </p>
+
+                    </div>
+
+
+                    <div class="task-actions-header">
+
+                        <div class="filter-buttons">
+
+                            <button
+                                class="filter-btn active"
+                                data-filter="all"
+                            >
+                                All
+                            </button>
+
+                            <button
+                                class="filter-btn"
+                                data-filter="active"
+                            >
+                                Active
+                            </button>
+
+                            <button
+                                class="filter-btn"
+                                data-filter="completed"
+                            >
+                                Done
+                            </button>
+
+                        </div>
+
+                        <button
+                            id="clearCompleted"
+                            class="clear-completed-btn"
+                        >
+                            Clear Done
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Task List -->
+
+                <div
+                    id="taskList"
+                    class="task-list"
+                ></div>
+
+
+                <!-- Empty State -->
+
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div class="empty-illustration">
+                        <div class="empty-check">
+                            ✓
+                        </div>
+                    </div>
+
+                    <h3 id="emptyTitle">
+                        Your task list is empty
+                    </h3>
+
+                    <p id="emptyDescription">
+                        Add a task above and start getting things done.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer class="footer">
+
+                <p>
+                    © 2026 TaskFlow
+                </p>
+
+                <p>
+                    Built with HTML • CSS • JavaScript
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================
+         EDIT MODAL
+    ========================== -->
+
+    <div
+        id="editModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-box">
+
+            <button
+                id="closeModal"
+                class="modal-close"
+                aria-label="Close edit window"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                ✎
+            </div>
+
+            <h3>
+                Edit Task
+            </h3>
+
+            <p>
+                Update your task below.
+            </p>
+
+            <input
+                type="text"
+                id="editInput"
+                maxlength="200"
+                autocomplete="off"
+            >
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelEdit"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="saveEdit"
+                    class="save-btn"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
